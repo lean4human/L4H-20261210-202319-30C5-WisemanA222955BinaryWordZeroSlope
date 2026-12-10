@@ -24,6 +24,30 @@
           "value": "这一刻画把最小二乘拟合的零斜率条件化为比较反转前后一的位置之和，也可等价地比较反转前后所有前缀和的总和。"
         }
       },
+      "review": {
+        "boundary_cases": "The single-point convention includes n=1, where the horizontal line through the point is optimal and reversal fixes the word. All-zero and all-one words are included for every positive length.",
+        "correspondence": {
+          "conclusion": "Existence of a horizontal optimal line is equivalent to the balance identity, which is equivalent to the original position-sum and prefix-sum equalities.",
+          "correspondence": "The one-based manuscript indices are obtained from Finset.range n by adding one. Reversal yields S(reverse)=(n+1) times the value sum minus S. Summing all prefixes gives S(reverse). The rational mean and continuity of squared error identify rational and real optimality.",
+          "definitions": "A counted column admits an optimal horizontal least-squares line. The frozen squared error sums all n residual squares at abscissas i+1. The right side represents equality of the position sums via the reversal index n+1-i.",
+          "hypotheses": "The length is a positive natural number, and each sampled value is zero or one. Values of the total Lean function at other indices do not affect any sum or hypothesis.",
+          "reviewer": "site-review-7TiUDrGipn_dfvWe010MvK2CmgNPtpP1yjDn7ecNeF8",
+          "scope": "The complete A222955 conjecture is covered with both implications and both stated equivalent formulations. The related A359402 binary-expansion statement is a restriction of the same bridge as quoted in the fixed dossier. The source contains a single conjecture comment.",
+          "source_statement": "OEIS A222955 COMMENTS, January 7, 2023, Gus Wiseman’s conjecture that a binary word is counted iff it has the same sum of positions of ones as its reverse, equivalently the same sum of partial sums as its reverse. NAME and OFFSET supply the counting convention and range."
+        },
+        "dependencies": "Mathlib rational arithmetic and finite sums suffice for the frozen definitions. The source correspondence uses one-based reindexing, finite sum interchange and continuity with a rational mean. The known proof is the fixed repository result, with topic CI responsible for verification.",
+        "domains": "Natural positive length, binary rational data and rational fit coefficients in Lean represent the finite binary words and real fit of the source through the rational mean and density argument.",
+        "evidence": {
+          "audit_sha256": "a936c3d2bb0e7681eb282639592c98f30e8cd81dc4b766feb1e00f4891d65e97",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c8da80e5f75cb2cf12e121dc99d2849380722725cc58c2c46efce19fd3794845"
+        },
+        "nonvacuity": "Both constant words at every allowed length satisfy the hypotheses and the equalities. The two-letter word 01 satisfies the hypotheses but has unequal reversed position sums.",
+        "preparer": "site-publication-96c3f23899a3df9b28c29048f8ddf51b8c10a8eb",
+        "reviewer": "site-review-7TiUDrGipn_dfvWe010MvK2CmgNPtpP1yjDn7ecNeF8",
+        "source_sha256": "3b34600d9bdda3f79ed6cd704f6e3221efd6e0c5f3b0a431012d1363bce64dbb",
+        "target_digest": "dbe536abe26983fba544c6d0de7246b401562b8067c2dbe6f50e031a13cab71a"
+      },
       "source": {
         "authors": [
           "Gus Wiseman"
@@ -34,7 +58,7 @@
         "revision": "96c3f23899a3df9b28c29048f8ddf51b8c10a8eb",
         "sha256": "3b34600d9bdda3f79ed6cd704f6e3221efd6e0c5f3b0a431012d1363bce64dbb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dbe536abe26983fba544c6d0de7246b401562b8067c2dbe6f50e031a13cab71a"
     }
   }
