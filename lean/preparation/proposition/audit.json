@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The single-letter words 0 and 1 satisfy both premises. The empty word is excluded by the positive length recorded in OFFSET.",
+      "clause": "word-domain",
+      "conclusion": "The proposition applies to the entire nonempty binary-word domain, with arbitrary extensions of the finite word outside its sampled indices.",
+      "definitions": "Finset.range n consists of indices 0 through n-1. Reading b i as the letter at position i+1 recovers precisely a word of length n.",
+      "dependencies": "The domain correspondence uses the elementary indexing of a finite initial segment of the naturals and the rational embeddings of zero and one.",
+      "hypotheses": "The two premises require n to be positive and every sampled value to be zero or one, matching the column alphabet and offset 1.",
+      "nonvacuity": "Constant-zero and constant-one words exist at every allowed length, so the universal implications have substantial instances.",
+      "quantifiers": "Every natural length n and every rational-valued function b are universally quantified. Only the first n indices of b enter the proposition.",
+      "scope_and_credit": "Hardin’s A222955 NAME and OFFSET set the counted domain. Wiseman’s dated 2023 comment supplies the characterization on that domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the range contains index zero and the unique residual is at position one. Both the manuscript and Lean count that point once.",
+      "clause": "squared-error",
+      "conclusion": "The finite sum in the definition is exactly the sum of squared vertical residuals for the affine line, with the same signs and exponent.",
+      "definitions": "The one-based point (i,b_i) in the manuscript corresponds to the zero-based Lean argument i with abscissa i+1. The entire residual is squared.",
+      "dependencies": "This correspondence depends on Mathlib finite sums, rational arithmetic and the elementary reindexing of the sample positions.",
+      "hypotheses": "The sample values are rational representatives of the binary letters, and the coefficient domain is rational as explained in the manuscript assumptions.",
+      "nonvacuity": "The squared error is defined for every rational pair of coefficients, including slope zero and the line through a single given point.",
+      "quantifiers": "The definition accepts each length, sample, intercept and slope, summing the residual at every one of the n sampled positions.",
+      "scope_and_credit": "The error formula makes the least-squares wording of the OEIS NAME precise. Blueprint Definition 1.1 uses the same finite rational sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one a horizontal line through the sole data point has error zero, so it is a minimizer even in the presence of other minimizing lines.",
+      "clause": "horizontal-optimality",
+      "conclusion": "The inequality states attainment of the global least-squares minimum by a horizontal line. The order of the quantifiers captures the same line for all competitors.",
+      "definitions": "The first error sets slope to zero, while the second evaluates the same error function at an arbitrary pair of coefficients.",
+      "dependencies": "The rational-coefficient form is equivalent to the real-coefficient statement by the rational mean and continuity argument recorded in the manuscript.",
+      "hypotheses": "Only the already specified finite binary sample and the positive word length are needed for the comparison of all affine fits.",
+      "nonvacuity": "For a constant word, choosing its common value as intercept realizes error zero and all competing errors are sums of squares.",
+      "quantifiers": "The intercept of a horizontal minimizer is existentially quantified outside the universal quantifiers over all competing intercepts and slopes.",
+      "scope_and_credit": "The horizontal attainment condition implements Hardin’s single-point convention and supplies the counted side of Wiseman’s original iff.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the coefficient on each side is two and both sums agree. For the all-zero word both sides have value zero.",
+      "clause": "reversed-position-sum",
+      "conclusion": "Consequently S(b)=S(b reversed) is equivalent to the displayed balance identity with twice the weighted sum on the left. The outer Lean iff links it to horizontal optimality.",
+      "definitions": "For a binary word S is the weighted sum of its letters. Reversal sends position i to n+1-i and thus sends S to (n+1) times the value sum minus S.",
+      "dependencies": "The required translation is the finite reversal reindexing identity already explained in the frozen assumptions. The weights in Lean are cast to the rationals.",
+      "hypotheses": "The alphabet restriction ensures a letter contributes its position exactly when it is one. The reversal is a bijection of the positions.",
+      "nonvacuity": "For the length-two word 01 the two position sums are two and one, whereas for 00 they agree, so the condition discriminates among actual words.",
+      "quantifiers": "The equality applies to every word satisfying the outer universal quantifiers, and its finite sums cover the entire sampled interval.",
+      "scope_and_credit": "The 2023 COMMENTS statement by Gus Wiseman explicitly asks for the position-sum iff. Blueprint Definitions 1.3 and 1.4 use the equivalent balance identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=1 the sole prefix is the whole word and both prefix totals equal its letter. When all letters are zero all prefix totals vanish.",
+      "clause": "prefix-sum-equivalence",
+      "conclusion": "Equality of the prefix totals is equivalent to equality of the position sums and hence to the stated balance identity. This covers the third condition through its equivalent Lean expression.",
+      "definitions": "The total T of prefix sums counts b_i exactly n+1-i times. Therefore it equals S of the reversed word, and T of the reversal equals S of the original.",
+      "dependencies": "The manuscript states the finite double-sum interchange explicitly, so the dependency is an elementary identity independent of the least-squares theorem.",
+      "hypotheses": "Only finite sums over the nonempty binary word and its reversal are involved. The reversal permutation is an involution.",
+      "nonvacuity": "The word 01 has prefix total one and its reverse 10 has prefix total two, while equal-letter words give matching totals.",
+      "quantifiers": "Every prefix length j from one through n is included, and for each prefix all positions i from one through j are summed.",
+      "scope_and_credit": "Wiseman included the prefix-sum formulation as an equivalent phrasing of the same conjecture. The frozen goal retains its complete mathematical content.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This equivalence holds at length one because the mean is the sole sampled value. It also holds for a zero-valued sample, whose mean is zero.",
+      "clause": "coefficient-domain",
+      "conclusion": "Any minimizing real horizontal line has the sample mean as its intercept, giving rational optimality by restriction. Conversely rational optimality at the mean extends to real competitors by continuity and density.",
+      "definitions": "For a finite binary sample of positive length the mean has rational value. The error polynomial in the intercept and slope is continuous over the reals.",
+      "dependencies": "The manuscript explicitly records the mean property, continuity of the squared error, and density of the rationals as the semantic bridge between coefficient domains.",
+      "hypotheses": "The denominator n of the sample mean is positive and the observed data are rational. This justifies the rationality of the optimal horizontal intercept.",
+      "nonvacuity": "Each positive-length binary word supplies a rational mean and therefore a legitimate horizontal candidate in both coefficient domains.",
+      "quantifiers": "One horizontal intercept must minimize over every real coefficient pair in the source reading. Lean quantifies over all rational coefficient pairs.",
+      "scope_and_credit": "The bridge preserves the ordinary real least-squares interpretation of A222955 while permitting the fixed rational theorem to specialize to the frozen goal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one all three conditions hold for every letter because a horizontal line achieves zero error and reversal fixes the word.",
+      "clause": "complete-biconditional",
+      "conclusion": "The Lean biconditional contains both directions of the original conjecture. The finite-sum identity makes the displayed third condition equivalent to its right side.",
+      "definitions": "The first predicate is global least-squares attainment at slope zero. The position-sum predicate is the balance identity, and the prefix predicate is equivalent by reversal.",
+      "dependencies": "The registered upstream theorem is LeastSquaresBinaryFit.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4. Its rational-sample claim covers all frozen inputs.",
+      "hypotheses": "The premises match the OEIS domain of nonempty binary columns. Each row consists of a point and is automatically counted by the entry convention.",
+      "nonvacuity": "There are admissible words with both sides true and words with both sides false, so the equivalence is neither an empty-domain nor a tautological premise restriction.",
+      "quantifiers": "For every positive length and every binary word, the statement addresses existence of an optimal horizontal line and both equality formulations.",
+      "scope_and_credit": "The exact original conjecture is the January 7, 2023 comment of Gus Wiseman. The later repository theorem is credited as prior solution, with Hardin credited for creating the sequence entry.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c8da80e5f75cb2cf12e121dc99d2849380722725cc58c2c46efce19fd3794845",
+  "repository": "lean4human/L4H-20261210-202319-30C5-WisemanA222955BinaryWordZeroSlope",
+  "reviewer_operation": "site-review-7TiUDrGipn_dfvWe010MvK2CmgNPtpP1yjDn7ecNeF8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The approved A222955 snapshot identifies the length-one convention in NAME, positive lengths in OFFSET, and exactly one conjecture in the January 7, 2023 Gus Wiseman comment. The frozen manuscript states the entire three-way equivalence and its coefficient-domain and index bridges. Each mathematical clause is matched to a continuous substring of the frozen Lean target, with the two reversal formulations represented by the equivalent balance identity. The original publishing response retains the original-conjecture role and the fixed prior-solution role. No independent extra subquestion appears in the A222955 comment. The dossier quotes A359402 as a companion restriction to integer binary expansions. Its direct source snapshot is absent from the supplied evidence.",
+  "source_digest": "3b34600d9bdda3f79ed6cd704f6e3221efd6e0c5f3b0a431012d1363bce64dbb",
+  "target_id": "proposition"
+}

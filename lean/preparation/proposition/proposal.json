@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The length satisfies $n\\ge 1$, positions run from $1$ to $n$, and each $b_i$ belongs to $\\{0,1\\}$. By the convention in A222955, a single point admits a horizontal best fit. When the word is viewed as a column, every row is a singleton, so membership in A222955 is determined by the fit to the column.",
+      "id": "word-domain",
+      "lean_fragment": "  ∀ (n : ℕ) (b : ℕ → ℚ), 0 < n →\n    (∀ i ∈ Finset.range n, b i = 0 ∨ b i = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $b=(b_1,\\ldots,b_n)$ be a nonempty binary word and let $b^{\\mathrm{rev}}=(b_n,\\ldots,b_1)$ be its reversal. The total squared error of the affine line $y=\\alpha+\\beta x$ fitted to the points $(i,b_i)$ is\n$$\nE_b(\\alpha,\\beta)=\\sum_{i=1}^{n}(b_i-\\alpha-\\beta i)^2.\n$$",
+      "id": "squared-error",
+      "lean_fragment": "def binaryWordFitSquaredError (n : ℕ) (b : ℕ → ℚ) (intercept slope : ℚ) : ℚ :=\n  ∑ i ∈ Finset.range n, (b i - intercept - slope * (i + 1)) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Some horizontal line minimizes $E_b(\\alpha,\\beta)$ over all real intercepts and slopes.",
+      "id": "horizontal-optimality",
+      "lean_fragment": "      ((∃ intercept₀ : ℚ, ∀ intercept slope : ℚ,\n          binaryWordFitSquaredError n b intercept₀ 0 ≤\n            binaryWordFitSquaredError n b intercept slope) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The sums of the positions with value $1$ agree in the two words, so $S(b)=S(b^{\\mathrm{rev}})$, where $S(b)=\\sum_{i=1}^{n}i b_i$.",
+      "id": "reversed-position-sum",
+      "lean_fragment": "        2 * (∑ i ∈ Finset.range n, ((i : ℚ) + 1) * b i) =\n          ((n : ℚ) + 1) * (∑ i ∈ Finset.range n, b i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The sums of the prefix sums agree in the two words, so $T(b)=T(b^{\\mathrm{rev}})$, where $T(b)=\\sum_{j=1}^{n}\\sum_{i=1}^{j}b_i$.",
+      "id": "prefix-sum-equivalence",
+      "lean_fragment": "        2 * (∑ i ∈ Finset.range n, ((i : ℚ) + 1) * b i) =\n          ((n : ℚ) + 1) * (∑ i ∈ Finset.range n, b i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In Lean, the fit is over rational intercepts and slopes. A minimizing horizontal line must have the mean of the binary values as its intercept, which is rational. Continuity of the squared error and density of the rationals extend optimality of this line to all real intercepts and slopes. Reversal sends position $i$ to $n+1-i$, so the position-sum equality is expressed in Lean as $2S(b)=(n+1)\\sum_{i=1}^{n} b_i$. Interchanging the two finite sums gives $T(b)=\\sum_{i=1}^{n}(n+1-i)b_i=S(b^{\\mathrm{rev}})$.",
+      "id": "coefficient-domain",
+      "lean_fragment": "      ((∃ intercept₀ : ℚ, ∀ intercept slope : ℚ,\n          binaryWordFitSquaredError n b intercept₀ 0 ≤\n            binaryWordFitSquaredError n b intercept slope) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Wiseman’s conjecture that the following three conditions are equivalent.\n\n- Some horizontal line minimizes $E_b(\\alpha,\\beta)$ over all real intercepts and slopes.\n- The sums of the positions with value $1$ agree in the two words, so $S(b)=S(b^{\\mathrm{rev}})$, where $S(b)=\\sum_{i=1}^{n}i b_i$.\n- The sums of the prefix sums agree in the two words, so $T(b)=T(b^{\\mathrm{rev}})$, where $T(b)=\\sum_{j=1}^{n}\\sum_{i=1}^{j}b_i$.",
+      "id": "complete-biconditional",
+      "lean_fragment": "  ∀ (n : ℕ) (b : ℕ → ℚ), 0 < n →\n    (∀ i ∈ Finset.range n, b i = 0 ∨ b i = 1) →\n      ((∃ intercept₀ : ℚ, ∀ intercept slope : ℚ,\n          binaryWordFitSquaredError n b intercept₀ 0 ≤\n            binaryWordFitSquaredError n b intercept slope) ↔\n        2 * (∑ i ∈ Finset.range n, ((i : ℚ) + 1) * b i) =\n          ((n : ℚ) + 1) * (∑ i ∈ Finset.range n, b i))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-96c3f23899a3df9b28c29048f8ddf51b8c10a8eb",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the complete biconditional on every nonempty binary word through its equivalent balance identity. The sum of all prefix sums is the reversed position sum. Rational coefficients suffice by the rational mean and continuity of squared error.",
+      "credit": "R. H. Hardin created OEIS A222955 on March 10, 2013. Gus Wiseman posed the conjecture in the January 7, 2023 COMMENTS entry. Trureturing’s Blueprint Theorem 1.5 and fixed Lean declaration LeastSquaresBinaryFit.result give a later proof for all nonempty rational samples.",
+      "motivation": "OEIS A222955 counts binary columns admitting a horizontal least-squares fit. Wiseman asks whether this geometric condition has an equivalent combinatorial characterization by reversal of the word.",
+      "statement": "Let $b=(b_1,\\ldots,b_n)$ be a nonempty binary word and let $b^{\\mathrm{rev}}=(b_n,\\ldots,b_1)$ be its reversal. The total squared error of the affine line $y=\\alpha+\\beta x$ fitted to the points $(i,b_i)$ is\n$$\nE_b(\\alpha,\\beta)=\\sum_{i=1}^{n}(b_i-\\alpha-\\beta i)^2.\n$$\n\nProve Wiseman’s conjecture that the following three conditions are equivalent.\n\n- Some horizontal line minimizes $E_b(\\alpha,\\beta)$ over all real intercepts and slopes.\n- The sums of the positions with value $1$ agree in the two words, so $S(b)=S(b^{\\mathrm{rev}})$, where $S(b)=\\sum_{i=1}^{n}i b_i$.\n- The sums of the prefix sums agree in the two words, so $T(b)=T(b^{\\mathrm{rev}})$, where $T(b)=\\sum_{j=1}^{n}\\sum_{i=1}^{j}b_i$.",
+      "title": "Wiseman’s conjecture on zero-slope least-squares fits of binary words"
+    },
+    "zh": {
+      "contribution": "冻结命题对所有非空二进制词形式化原猜想的完整双向刻画。位置和相等以平衡恒等式表示，前缀和的总和等于反转词的位置和。均值的有理性、平方误差的连续性保证有理数系数足以刻画实数最优性。",
+      "credit": "R. H. Hardin 于 2013 年 3 月 10 日创建 OEIS A222955。Gus Wiseman 于 2023 年 1 月 7 日在 COMMENTS 栏提出原猜想。Trureturing 的 Blueprint 定理 1.5 及固定 Lean 声明 LeastSquaresBinaryFit.result 提供了适用于非空有理样本的后续证明。",
+      "motivation": "OEIS A222955 计数可由水平直线达到最小二乘误差的二进制列。怀斯曼询问这一几何条件是否等价于反转前后的位置和条件。",
+      "statement": "设 $b=(b_1,\\ldots,b_n)$ 是非空二进制词，$b^{\\mathrm{rev}}=(b_n,\\ldots,b_1)$ 是它的反转。用仿射直线 $y=\\alpha+\\beta x$ 拟合各点 $(i,b_i)$ 时，总平方误差为\n$$\nE_b(\\alpha,\\beta)=\\sum_{i=1}^{n}(b_i-\\alpha-\\beta i)^2.\n$$\n\n证明怀斯曼的猜想，即以下三个条件等价。\n\n- 存在一条水平直线，使 $E_b(\\alpha,\\beta)$ 在所有实数截距和斜率中达到最小。\n- 原词与反转词中各个 $1$ 的位置之和相等，即 $S(b)=S(b^{\\mathrm{rev}})$，其中 $S(b)=\\sum_{i=1}^{n}i b_i$。\n- 原词与反转词的前缀和各自相加后相等，即 $T(b)=T(b^{\\mathrm{rev}})$，其中 $T(b)=\\sum_{j=1}^{n}\\sum_{i=1}^{j}b_i$。",
+      "title": "怀斯曼关于二进制词零斜率最小二乘拟合的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-202319-30C5-WisemanA222955BinaryWordZeroSlope",
+  "review_scope": {
+    "boundary_cases": "The single-point convention includes n=1, where the horizontal line through the point is optimal and reversal fixes the word. All-zero and all-one words are included for every positive length.",
+    "correspondence": {
+      "conclusion": "Existence of a horizontal optimal line is equivalent to the balance identity, which is equivalent to the original position-sum and prefix-sum equalities.",
+      "correspondence": "The one-based manuscript indices are obtained from Finset.range n by adding one. Reversal yields S(reverse)=(n+1) times the value sum minus S. Summing all prefixes gives S(reverse). The rational mean and continuity of squared error identify rational and real optimality.",
+      "definitions": "A counted column admits an optimal horizontal least-squares line. The frozen squared error sums all n residual squares at abscissas i+1. The right side represents equality of the position sums via the reversal index n+1-i.",
+      "hypotheses": "The length is a positive natural number, and each sampled value is zero or one. Values of the total Lean function at other indices do not affect any sum or hypothesis.",
+      "reviewer": "site-review-7TiUDrGipn_dfvWe010MvK2CmgNPtpP1yjDn7ecNeF8",
+      "scope": "The complete A222955 conjecture is covered with both implications and both stated equivalent formulations. The related A359402 binary-expansion statement is a restriction of the same bridge as quoted in the fixed dossier. The source contains a single conjecture comment.",
+      "source_statement": "OEIS A222955 COMMENTS, January 7, 2023, Gus Wiseman’s conjecture that a binary word is counted iff it has the same sum of positions of ones as its reverse, equivalently the same sum of partial sums as its reverse. NAME and OFFSET supply the counting convention and range."
+    },
+    "dependencies": "Mathlib rational arithmetic and finite sums suffice for the frozen definitions. The source correspondence uses one-based reindexing, finite sum interchange and continuity with a rational mean. The known proof is the fixed repository result, with topic CI responsible for verification.",
+    "domains": "Natural positive length, binary rational data and rational fit coefficients in Lean represent the finite binary words and real fit of the source through the rational mean and density argument.",
+    "nonvacuity": "Both constant words at every allowed length satisfy the hypotheses and the equalities. The two-letter word 01 satisfies the hypotheses but has unequal reversed position sums.",
+    "preparer": "site-publication-96c3f23899a3df9b28c29048f8ddf51b8c10a8eb",
+    "reviewer": "site-review-7TiUDrGipn_dfvWe010MvK2CmgNPtpP1yjDn7ecNeF8",
+    "source_sha256": "3b34600d9bdda3f79ed6cd704f6e3221efd6e0c5f3b0a431012d1363bce64dbb",
+    "target_digest": "dbe536abe26983fba544c6d0de7246b401562b8067c2dbe6f50e031a13cab71a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gus Wiseman"
+    ],
+    "locator": "OEIS A222955, COMMENTS, Gus Wiseman’s January 7, 2023 conjecture. The NAME and OFFSET specify the counting condition and its range.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin created the sequence entry in 2013. Gus Wiseman proposed the characterization in 2023. Trureturing’s LeastSquaresBinaryFit.result proves the characterization for nonempty rational samples and applies to all nonempty binary words.",
+    "revision": "96c3f23899a3df9b28c29048f8ddf51b8c10a8eb",
+    "sha256": "3b34600d9bdda3f79ed6cd704f6e3221efd6e0c5f3b0a431012d1363bce64dbb"
+  },
+  "source_digest": "3b34600d9bdda3f79ed6cd704f6e3221efd6e0c5f3b0a431012d1363bce64dbb",
+  "sources": {
+    "README.md": {
+      "sha256": "3b34600d9bdda3f79ed6cd704f6e3221efd6e0c5f3b0a431012d1363bce64dbb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef binaryWordFitSquaredError (n : ℕ) (b : ℕ → ℚ) (intercept slope : ℚ) : ℚ :=\n  ∑ i ∈ Finset.range n, (b i - intercept - slope * (i + 1)) ^ 2\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (b : ℕ → ℚ), 0 < n →\n    (∀ i ∈ Finset.range n, b i = 0 ∨ b i = 1) →\n      ((∃ intercept₀ : ℚ, ∀ intercept slope : ℚ,\n          binaryWordFitSquaredError n b intercept₀ 0 ≤\n            binaryWordFitSquaredError n b intercept slope) ↔\n        2 * (∑ i ∈ Finset.range n, ((i : ℚ) + 1) * b i) =\n          ((n : ℚ) + 1) * (∑ i ∈ Finset.range n, b i))\n",
+    "state": "preparing",
+    "target_digest": "dbe536abe26983fba544c6d0de7246b401562b8067c2dbe6f50e031a13cab71a"
+  },
+  "target_id": "proposition"
+}
