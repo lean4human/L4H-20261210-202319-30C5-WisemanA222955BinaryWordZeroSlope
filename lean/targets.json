@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-202319-30C5-WisemanA222955BinaryWordZeroSlope",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $b=(b_1,\\ldots,b_n)$ be a nonempty binary word and let $b^{\\mathrm{rev}}=(b_n,\\ldots,b_1)$ be its reversal. The total squared error of the affine line $y=\\alpha+\\beta x$ fitted to the points $(i,b_i)$ is\n$$\nE_b(\\alpha,\\beta)=\\sum_{i=1}^{n}(b_i-\\alpha-\\beta i)^2.\n$$\n\nProve Wiseman’s conjecture that the following three conditions are equivalent.\n\n- Some horizontal line minimizes $E_b(\\alpha,\\beta)$ over all real intercepts and slopes.\n- The sums of the positions with value $1$ agree in the two words, so $S(b)=S(b^{\\mathrm{rev}})$, where $S(b)=\\sum_{i=1}^{n}i b_i$.\n- The sums of the prefix sums agree in the two words, so $T(b)=T(b^{\\mathrm{rev}})$, where $T(b)=\\sum_{j=1}^{n}\\sum_{i=1}^{j}b_i$.",
+          "title": "Wiseman’s conjecture on zero-slope least-squares fits of binary words",
+          "value": "The characterization reduces the zero-slope least-squares condition to comparing the positions of ones, or equivalently the sums of prefix sums, before and after reversal."
+        },
+        "zh": {
+          "statement": "设 $b=(b_1,\\ldots,b_n)$ 是非空二进制词，$b^{\\mathrm{rev}}=(b_n,\\ldots,b_1)$ 是它的反转。用仿射直线 $y=\\alpha+\\beta x$ 拟合各点 $(i,b_i)$ 时，总平方误差为\n$$\nE_b(\\alpha,\\beta)=\\sum_{i=1}^{n}(b_i-\\alpha-\\beta i)^2.\n$$\n\n证明怀斯曼的猜想，即以下三个条件等价。\n\n- 存在一条水平直线，使 $E_b(\\alpha,\\beta)$ 在所有实数截距和斜率中达到最小。\n- 原词与反转词中各个 $1$ 的位置之和相等，即 $S(b)=S(b^{\\mathrm{rev}})$，其中 $S(b)=\\sum_{i=1}^{n}i b_i$。\n- 原词与反转词的前缀和各自相加后相等，即 $T(b)=T(b^{\\mathrm{rev}})$，其中 $T(b)=\\sum_{j=1}^{n}\\sum_{i=1}^{j}b_i$。",
+          "title": "怀斯曼关于二进制词零斜率最小二乘拟合的猜想",
+          "value": "这一刻画把最小二乘拟合的零斜率条件化为比较反转前后一的位置之和，也可等价地比较反转前后所有前缀和的总和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gus Wiseman"
+        ],
+        "locator": "OEIS A222955, COMMENTS, Gus Wiseman’s January 7, 2023 conjecture. The NAME and OFFSET specify the counting condition and its range.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin created the sequence entry in 2013. Gus Wiseman proposed the characterization in 2023. Trureturing’s LeastSquaresBinaryFit.result proves the characterization for nonempty rational samples and applies to all nonempty binary words.",
+        "revision": "96c3f23899a3df9b28c29048f8ddf51b8c10a8eb",
+        "sha256": "3b34600d9bdda3f79ed6cd704f6e3221efd6e0c5f3b0a431012d1363bce64dbb"
+      },
+      "state": "preparing",
+      "target_digest": "dbe536abe26983fba544c6d0de7246b401562b8067c2dbe6f50e031a13cab71a"
+    }
+  }
 }
